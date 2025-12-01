@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PageSpeed Analyzer — Lighthouse Full Report</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="topbar-title">PageSpeed Analyzer</div>
+          <div class="topbar-sub">Hybrid of PageSpeed Insights & Chrome DevTools</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="badge badge-neutral">Lighthouse API</span>
+        <span class="badge badge-outline">Experimental UI</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card card-main">
+      <header class="card-header">
+        <div>
+          <h1>Analyze a URL</h1>
+          <p class="muted">
+            Run Lighthouse for Performance, Accessibility, Best Practices, and SEO. Results render with dev-tool style insights.
+          </p>
+        </div>
+      </header>
+
+      <form id="form" class="form">
+        <div class="form-grid">
+          <div class="form-control">
+            <label for="url">URL to analyze</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix">https://</span>
+              <input id="url" name="url" type="url" placeholder="example.com" required />
+            </div>
+          </div>
+
+          <div class="form-control form-control--mode">
+            <label for="mode">Device emulation</label>
+            <select id="mode" name="mode">
+              <option value="mobile">Mobile (default)</option>
+              <option value="desktop">Desktop</option>
+            </select>
+          </div>
+
+          <div class="form-control form-control--button">
+            <label>&nbsp;</label>
+            <button id="run" type="submit" class="btn-primary">
+              Run analysis
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="loader" class="loader hidden">
+        <div class="loader-spinner"></div>
+        <span>Running Lighthouse. This may take 10–40 seconds…</span>
+      </div>
+
+      <div id="progressContainer" class="progress hidden">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <section id="report" class="report hidden">
+        <div class="layout-top">
+          <!-- LEFT: Category rings -->
+          <div class="panel panel-compact">
+            <div class="panel-header">
+              <h2>Category scores</h2>
+              <span class="panel-note">Based on Lighthouse categories</span>
+            </div>
+            <div class="categoryRings">
+              <div class="ringItem" data-key="performance">
+                <svg class="ring" viewBox="0 0 36 36">
+                  <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                  <path class="progress" stroke-dasharray="0,100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831">
+                  </path>
+                </svg>
+                <div class="ringLabel">
+                  <div class="ringNum" id="cat-performance">0</div>
+                  <div class="ringText">Performance</div>
+                </div>
+              </div>
+
+              <div class="ringItem" data-key="accessibility">
+                <svg class="ring" viewBox="0 0 36 36">
+                  <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                  <path class="progress" stroke-dasharray="0,100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831">
+                  </path>
+                </svg>
+                <div class="ringLabel">
+                  <div class="ringNum" id="cat-accessibility">0</div>
+                  <div class="ringText">Accessibility</div>
+                </div>
+              </div>
+
+              <div class="ringItem" data-key="best-practices">
+                <svg class="ring" viewBox="0 0 36 36">
+                  <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                  <path class="progress" stroke-dasharray="0,100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831">
+                  </path>
+                </svg>
+                <div class="ringLabel">
+                  <div class="ringNum" id="cat-best-practices">0</div>
+                  <div class="ringText">Best practices</div>
+                </div>
+              </div>
+
+              <div class="ringItem" data-key="seo">
+                <svg class="ring" viewBox="0 0 36 36">
+                  <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                  <path class="progress" stroke-dasharray="0,100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0 -31.831">
+                  </path>
+                </svg>
+                <div class="ringLabel">
+                  <div class="ringNum" id="cat-seo">0</div>
+                  <div class="ringText">SEO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Gauge + screenshot -->
+          <div class="panel panel-gauge">
+            <div class="panel-header">
+              <h2>Overall performance</h2>
+              <span class="panel-note">Mobile or desktop emulation</span>
+            </div>
+
+            <div class="gauge-layout">
+              <div class="gaugeCircle">
+                <svg viewBox="0 0 120 120" class="gaugeSvg">
+                  <circle class="g-bg" cx="60" cy="60" r="54"></circle>
+                  <circle class="g-progress" cx="60" cy="60" r="54"
+                          stroke-dasharray="0 339.292"></circle>
+                </svg>
+                <div class="g-number" id="gScore">0</div>
+              </div>
+
+              <div class="screenshotWrap">
+                <div class="screenshotLabel">Final screenshot</div>
+                <div id="screenshot" class="screenshot"></div>
+                <a id="downloadReport" class="btn-ghost" href="#" target="_blank">
+                  Download full JSON report
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- METRICS -->
+        <section class="panel panel-metrics">
+          <div class="panel-header">
+            <h2>Core metrics</h2>
+            <span class="panel-note">Values are Lighthouse-reported, not re-computed.</span>
+          </div>
+          <div class="metricsRow">
+            <div class="metricCard">
+              <span class="metricLabel">First Contentful Paint</span>
+              <div class="metricValue" id="mFCP">—</div>
+            </div>
+            <div class="metricCard">
+              <span class="metricLabel">Largest Contentful Paint</span>
+              <div class="metricValue" id="mLCP">—</div>
+            </div>
+            <div class="metricCard">
+              <span class="metricLabel">Total Blocking Time</span>
+              <div class="metricValue" id="mTBT">—</div>
+            </div>
+            <div class="metricCard">
+              <span class="metricLabel">Cumulative Layout Shift</span>
+              <div class="metricValue" id="mCLS">—</div>
+            </div>
+            <div class="metricCard">
+              <span class="metricLabel">Speed Index</span>
+              <div class="metricValue" id="mSI">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ISSUES -->
+        <div class="audit-section fail-section">
+            <div class="section-title">
+                <h2>Failing audits</h2>
+                <span class="impact-badge critical">High impact issues — fix first</span>
+            </div>
+            <div id="issuesFail" class="audit-list"></div>
+        </div>
+        <div class="audit-section warn-section">
+            <div class="section-title">
+                <h2>Opportunities & Warnings</h2>
+                <span class="impact-badge opportunity">Optimizations & nice-to-have fixes</span>
+            </div>
+            <div id="issuesWarn" class="audit-list"></div>
+        </div>
+        <details class="audit-section passed-section">
+            <summary class="section-title">
+                <h2>Passed audits <span id="passedCount">(0)</span></h2>
+            </summary>
+            <div id="issuesPass" class="audit-list"></div>
+        </details>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Tip: For production, run this behind a queue + rate limiter, and persist report history.</span>
+    </footer>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
